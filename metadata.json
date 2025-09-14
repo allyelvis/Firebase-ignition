@@ -1,0 +1,5 @@
+{
+  "name": "Firebase Ignition",
+  "description": "An intelligent framework that uses AI to generate complete Firebase backend and frontend code from simple descriptions, accelerating your web application development.",
+  "requestFramePermissions": []
+}
