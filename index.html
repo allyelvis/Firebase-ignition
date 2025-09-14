@@ -16,6 +16,9 @@
     <style>
       body {
         font-family: 'Inter', sans-serif;
+        background-color: #0d1117;
+        background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+        background-size: 2rem 2rem;
       }
       /* Custom PrismJS overrides to match app style */
       pre[class*="language-"] {
@@ -24,6 +27,16 @@
         background: transparent !important; /* Let Tailwind control the background */
         font-size: 0.875rem; /* 14px */
         line-height: 1.5rem; /* 24px */
+      }
+      
+      /* Custom animations for loader */
+      @keyframes draw-line {
+        from { stroke-dashoffset: 20; }
+        to { stroke-dashoffset: 0; }
+      }
+      .animate-draw {
+        stroke-dasharray: 20;
+        animation: draw-line 0.75s ease-in-out forwards;
       }
     </style>
   <script type="importmap">

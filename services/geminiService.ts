@@ -2,11 +2,11 @@ import { GoogleGenAI, Type } from '@google/genai';
 import type { GeneratedFile } from '../types';
 import { GEMINI_PROMPT } from '../constants';
 
-export const generateCode = async (description: string, apiKey: string): Promise<GeneratedFile[]> => {
-  if (!apiKey) {
-    throw new Error('Gemini API key is not provided.');
+export const generateCode = async (description: string): Promise<GeneratedFile[]> => {
+  if (!process.env.API_KEY) {
+    throw new Error('Gemini API key is not configured in environment variables.');
   }
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
   const response = await ai.models.generateContent({
     model: 'gemini-2.5-flash',
@@ -37,10 +37,12 @@ export const generateCode = async (description: string, apiKey: string): Promise
   
   const jsonString = response.text.trim();
   try {
-    const generatedFiles = JSON.parse(jsonString);
+    // Gemini can sometimes return the JSON wrapped in markdown, so we strip it.
+    const sanitizedJsonString = jsonString.replace(/^```json\s*/, '').replace(/```$/, '');
+    const generatedFiles = JSON.parse(sanitizedJsonString);
     return generatedFiles as GeneratedFile[];
   } catch (e) {
     console.error("Failed to parse Gemini's JSON response:", jsonString);
-    throw new Error("Received an invalid format from the AI. Please try again.");
+    throw new Error("Received an invalid format from the AI. Please check the model's output.");
   }
 };
